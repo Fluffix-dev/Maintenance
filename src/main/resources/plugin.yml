@@ -1,0 +1,14 @@
+name: MaintenancePlugin
+version: 1.0.0-SNAPSHOT
+api-version: 1.21
+author: FluffixYT
+main: dev.fluffix.maintenance.plugin.MaintenancePlugin
+commands:
+  wartungen:
+    aliases:
+      - maintenance
+      - whitelist
+    description: Verwaltung des Wartungsmodus
+    usage: /wartungen <on|off|add|list>
+    permission: maintenance.admin
+    permission-message: "Du hast keine Berechtigung."
