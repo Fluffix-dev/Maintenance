@@ -29,7 +29,6 @@ public class WartungTabCompleter implements TabCompleter {
                                                 @NotNull Command command,
                                                 @NotNull String alias,
                                                 @NotNull String[] args) {
-        // Spieler brauchen Permission; Konsole darf immer
         if (sender instanceof Player player && !player.hasPermission("maintenance.admin")) {
             return List.of();
         }
@@ -47,13 +46,11 @@ public class WartungTabCompleter implements TabCompleter {
             String sub = args[0].toLowerCase(Locale.ROOT);
             String prefix = args[1].toLowerCase(Locale.ROOT);
 
-            // Nur bei /wartungen add <name>
             if (sub.equals("add")) {
                 List<String> names = new ArrayList<>();
                 for (Player online : Bukkit.getOnlinePlayers()) {
                     String name = online.getName();
                     if (!name.toLowerCase(Locale.ROOT).startsWith(prefix)) continue;
-                    // Optional: bereits whitelisted nicht vorschlagen
                     if (manager.isWhitelisted(online.getUniqueId().toString())) continue;
                     names.add(name);
                 }

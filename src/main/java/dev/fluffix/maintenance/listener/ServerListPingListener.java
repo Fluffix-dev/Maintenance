@@ -18,12 +18,10 @@ public class ServerListPingListener implements Listener {
 
     @EventHandler
     public void handlePing(ServerListPingEvent event) {
-        // Nur wenn Wartungsmodus aktiv ist → MOTD setzen
         if (!MaintenancePlugin.getInstance().getMaintenanceManager().isActive()) {
-            return; // sonst Standard-MOTD lassen
+            return;
         }
 
-        // <state> als Component einsetzen
         Component state = Component.text("Aktiviert", NamedTextColor.RED);
 
         Component motd = MaintenancePlugin.getInstance().getMaintenanceManager().messages().motd(

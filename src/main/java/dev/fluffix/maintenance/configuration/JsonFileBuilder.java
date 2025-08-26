@@ -28,12 +28,10 @@ public class JsonFileBuilder {
                     "#   Discord https://discord.gg/wFqCUrtCwp\n\n";
 
     public JsonFileBuilder() {
-        // Jackson so konfigurieren, dass #, // und /* */ als Kommentare erlaubt sind
         mapper = JsonMapper.builder()
-                .enable(JsonReadFeature.ALLOW_YAML_COMMENTS)     // '#'
-                .enable(JsonReadFeature.ALLOW_JAVA_COMMENTS)     // //, /* */
+                .enable(JsonReadFeature.ALLOW_YAML_COMMENTS)
+                .enable(JsonReadFeature.ALLOW_JAVA_COMMENTS)
                 .build();
-        // (Optional) zusätzliches Legacy-Flag – schadet nicht:
         mapper.configure(JsonParser.Feature.ALLOW_COMMENTS, true);
         rootNode = mapper.createObjectNode();
     }
@@ -47,30 +45,27 @@ public class JsonFileBuilder {
         File file = new File(filePath);
         String json = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(rootNode);
         try (FileWriter fw = new FileWriter(file, StandardCharsets.UTF_8)) {
-            fw.write(COPYRIGHT_HEADER); // Kommentar-Header voranstellen
+            fw.write(COPYRIGHT_HEADER);
             fw.write(json);
         }
     }
 
     public void loadFromFile(File file) throws IOException {
         try {
-            // Erster Versuch: mit aktivierten Kommentar-Features einlesen
             JsonNode node = mapper.readTree(file);
             if (node != null && node.isObject()) {
                 rootNode = (ObjectNode) node;
                 return;
             }
         } catch (Exception ignored) {
-            // Fallback unten
         }
 
-        // Fallback: Kommentarzeilen am Anfang entfernen und dann parsen
         String raw = Files.readString(file.toPath(), StandardCharsets.UTF_8);
         StringBuilder sb = new StringBuilder();
         for (String line : raw.split("\n")) {
             String trimmed = line.stripLeading();
             if (trimmed.startsWith("#") || trimmed.startsWith("//")) {
-                continue; // Kommentarzeilen überspringen
+                continue;
             }
             sb.append(line).append('\n');
         }

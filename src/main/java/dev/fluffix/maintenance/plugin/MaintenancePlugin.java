@@ -17,13 +17,11 @@ public class MaintenancePlugin extends JavaPlugin {
     private MaintenanceManager maintenanceManager;
 
     public static MaintenancePlugin getInstance() {
-        // Fallback über Bukkit-API, falls instance noch nicht gesetzt wurde
         return instance != null ? instance : JavaPlugin.getPlugin(MaintenancePlugin.class);
     }
 
     @Override
     public void onEnable() {
-        // WICHTIG: instance HIER setzen, NICHT im Konstruktor!
         instance = this;
 
         try {
@@ -43,14 +41,12 @@ public class MaintenancePlugin extends JavaPlugin {
             return;
         }
 
-        // Meta/Status
-        PluginLogger.print("Economy wurde erfolgreich geladen", "RED");
-        PluginLogger.print("Version » " + getDescription().getVersion(), "RED");
+        PluginLogger.print("Maintenance wurde erfolgreich geladen", "BLUE");
+        PluginLogger.print("Version » " + getDescription().getVersion(), "BLUE");
         PluginLogger.print("Author » FluffixYT", "RED");
         PluginLogger.print("GitHub » https://github.com/FluffixYT", "RED");
         PluginLogger.print("Maintenance » " + (maintenanceManager.isActive() ? "Aktiviert" : "Deaktiviert"), "RED");
 
-        // Commands registrieren (null-checks falls in plugin.yml nicht vorhanden)
         if (getCommand("wartungen") != null) {
             getCommand("wartungen").setExecutor(new WartungCommand());
             getCommand("wartungen").setTabCompleter(new WartungTabCompleter());
@@ -58,7 +54,6 @@ public class MaintenancePlugin extends JavaPlugin {
             getLogger().warning("Command 'wartungen' nicht in plugin.yml definiert!");
         }
 
-        // Listener registrieren – ÜBER PluginManager, und Manager via Konstruktor übergeben
         new ServerListPingListener();
         new PlayerJoinListener();
     }
@@ -66,7 +61,7 @@ public class MaintenancePlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         PluginLogger.print("Maintenance Plugin wird heruntergefahren...", "RED");
-        instance = null; // optional: aufräumen
+        instance = null;
     }
 
     public MaintenanceManager getMaintenanceManager() {
